@@ -4,7 +4,7 @@ The starting point was a silent 3836 × 2158 MP4. I used it to measure motion an
 
 ## 1. Reproduce the film
 
-Run these commands in `launch-2-vid/` with Node 22+ and FFmpeg with libx264. The production environment used Node 24 on Linux and FFmpeg 6.1.1. `npm ci` installs Three.js, the native canvas backend and font files for Inter, DM Sans and Bodoni Moda.
+Run these commands in `motion-graphics-1/` with Node 22+ and FFmpeg with libx264. The production environment used Node 24 on Linux and FFmpeg 6.1.1. `npm ci` installs Three.js, the native canvas backend and font files for Inter, DM Sans and Bodoni Moda.
 
 ```sh
 npm ci
@@ -74,7 +74,7 @@ ffmpeg -i launch-3836.mp4 -vn -af ebur128=peak=true -f null -
 
 ## 6. Optional: repeat the reference analysis
 
-Only this step needs the original 697-frame movie. Place it locally at `work/reference.mp4`. The `work/` directory is ignored. Run the following from `launch-2-vid/` with the Python environment activated and a full render present:
+Only this step needs the original 697-frame movie. Place it locally at `work/reference.mp4`. The `work/` directory is ignored. Run the following from `motion-graphics-1/` with the Python environment activated and a full render present:
 
 ```sh
 mkdir -p work/ref work/big work/out

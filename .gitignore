@@ -4,6 +4,7 @@ __pycache__/
 .env
 .env.*
 .DS_Store
-launch-2-vid/*.mp4
-launch-2-vid/frame-*.jpg
-launch-2-vid/work/
+motion-graphics-1/*.mp4
+motion-graphics-1/frame-*.jpg
+motion-graphics-1/work/
+appara-motion-study/proof/
