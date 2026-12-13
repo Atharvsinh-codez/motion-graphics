@@ -6,7 +6,7 @@
 
 [Watch the film](appara-motion-study/appara-motion-study.mp4) · [Render from source](appara-motion-study/README.md)
 
-A 29.53-second Three.js and Canvas recreation of a creative-tool launch. The film follows a prompt from the desktop to a 3D fashion gallery. It uses the supplied reference soundtrack without additional music or effects.
+A 29.53-second Three.js and Canvas recreation of a creative-tool launch. The film follows a prompt from the desktop to a 3D fashion gallery. All music and effects are generated with [elevenlabs.io](https://elevenlabs.io) and mixed to picture. **Noncommercial use only** (free plan).
 
 ## [Motion Graphics 1](motion-graphics-1/)
 

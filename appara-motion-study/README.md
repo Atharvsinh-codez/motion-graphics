@@ -20,7 +20,17 @@ The last command writes `appara-motion-study.mp4`. To inspect individual frames 
 
 `film.js` draws the text, controls, cursor and 3D card choreography. `plates.js` animates the opening silhouette, thermal room and end gradients with Three.js shaders. The generated images in `assets/` include three contact sheets for the gallery. None of the reference video frames are needed to render the film.
 
-The only audio is `reference.m4a`, the supplied stereo AAC track. FFmpeg copies it without decoding, remixing or changing its speed. The reference has 737 video frames (29.48 seconds) and 1,384 audio packets (29.525333 seconds). The render preserves both streams' original lengths, including the short audio tail.
+## Soundtrack
+
+Audio: [elevenlabs.io](https://elevenlabs.io). **Noncommercial use only** (free plan). All musical elements and sound effects are ElevenLabs Sound Effects generations. No audio from the reference film is used.
+
+`soundtrack.m4a` is the finished stereo mix. `mix.py` arranges the generated clips in `audio/` at 120 BPM. The glass melody, pads, bass and drums give way to individual chimes during image generation, then return for the fashion sequence. The renderer copies the finished mix without another encode.
+
+To edit the mix, install `numpy`, `scipy` and `soundfile` in Python, then run `python mix.py`. To replace only the soundtrack in an existing render:
+
+```sh
+ffmpeg -i appara-motion-study.mp4 -i soundtrack.m4a -map 0:v -map 1:a -c copy -movie_timescale 48000 -movflags +faststart -metadata 'comment=Audio: elevenlabs.io | Noncommercial use only' remix.mp4
+```
 
 ## Timing
 

@@ -24,7 +24,7 @@ try {
     mkdirSync('proof',{recursive:true})
     for(const n of preview) writeFileSync(`proof/${n}.jpg`,await frame(n))
   } else {
-    const ff = spawn('ffmpeg',['-loglevel','error','-y','-f','image2pipe','-framerate','25','-vcodec','mjpeg','-i','pipe:0','-i','reference.m4a','-map','0:v','-map','1:a','-c:a','copy','-movie_timescale','48000','-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv420p','-c:v','libx264','-preset','fast','-threads','3','-crf','16','-colorspace','bt709','-color_trc','bt709','-color_primaries','bt709','-movflags','+faststart','appara-motion-study.mp4'],{stdio:['pipe','inherit','inherit']})
+    const ff = spawn('ffmpeg',['-loglevel','error','-y','-f','image2pipe','-framerate','25','-vcodec','mjpeg','-i','pipe:0','-i','soundtrack.m4a','-map','0:v','-map','1:a','-c:a','copy','-metadata','comment=Audio: elevenlabs.io | Noncommercial use only','-movie_timescale','48000','-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv420p','-c:v','libx264','-preset','fast','-threads','3','-crf','16','-colorspace','bt709','-color_trc','bt709','-color_primaries','bt709','-movflags','+faststart','appara-motion-study.mp4'],{stdio:['pipe','inherit','inherit']})
     const done=once(ff,'close')
     for(let n=0;n<737;n++){
       if(!ff.stdin.write(await frame(n)))await once(ff.stdin,'drain')
