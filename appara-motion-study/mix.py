@@ -109,7 +109,7 @@ cue("bloom", 28.61, -12, .30)
 cue("step", 28.62, -14, .836)
 
 music += .24*sosfilt(butter(1, 1600, "highpass", fs=rate, output="sos"),music,axis=0)
-master = level(2.3)*music + level(1.4)*effects
+master = level(-1.7)*music + level(1.4)*effects
 master *= np.interp(seconds, [0,.012,29.29,29.51],[0,1,1,0])[:,None]
 peak = maximum_filter1d(abs(master).max(axis=1), 2401)
 gain = gaussian_filter1d(np.minimum(1, .81/np.maximum(.001,peak[::48])), 5)
